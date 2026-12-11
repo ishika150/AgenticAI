@@ -111,6 +111,17 @@ async def health():
     return {"status": "ok"}
 
 
+@app.get("/")
+async def root():
+    return {
+        "name": app.title,
+        "status": "ok",
+        "message": "Backend is running",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
 @app.post("/api/research")
 async def start_research(req: ResearchRequest):
     topic = req.topic.strip()
